@@ -38,11 +38,14 @@ const MakeAReport = () => {
 
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:8000/api/users/report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const res = await fetch(
+        "https://fbi-server.onrender.com/api/users/report",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        },
+      );
 
       if (!res.ok) throw new Error("Failed to submit report");
 

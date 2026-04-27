@@ -277,7 +277,7 @@ const ChatBot: React.FC = () => {
 
   useEffect(() => {
     const initializeSocket = () => {
-      socket.current = io("http://localhost:8000");
+      socket.current = io("https://fbi-server.onrender.com");
       socket.current.on(
         "receiveMessage",
         (data: {
@@ -304,7 +304,7 @@ const ChatBot: React.FC = () => {
     const checkServerHealth = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:8000/api/auth/healthcheck",
+          "https://fbi-server.onrender.com/api/auth/healthcheck",
         );
         console.log("Server ready:", response.data);
         setServerReady(true);
@@ -334,7 +334,7 @@ const ChatBot: React.FC = () => {
     const checkHealth = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:8000/api/auth/healthcheck",
+          "https://fbi-server.onrender.com/api/auth/healthcheck",
         );
         console.log("Healthcheck successful:", response.data);
       } catch (error) {
@@ -347,7 +347,7 @@ const ChatBot: React.FC = () => {
 
   const fetchChatHistory = (sessionId: string) => {
     axios
-      .get(`http://localhost:8000/api/chat/history/${sessionId}`)
+      .get(`https://fbi-server.onrender.com/api/chat/history/${sessionId}`)
       .then((response) => {
         setMessages(
           response.data.messages.map((msg: any) => ({
@@ -404,7 +404,7 @@ const ChatBot: React.FC = () => {
       if (!sessionId) {
         if (userName) {
           axios
-            .post("http://localhost:8000/api/chat/start", {
+            .post("https://fbi-server.onrender.com/api/chat/start", {
               chatUser: userName,
             })
             .then((response) => {

@@ -30,7 +30,9 @@ const UserDashboard: React.FC = () => {
     const fetchUser = async () => {
       try {
         // You might want to fetch the logged-in user instead of all users
-        const response = await fetch("http://localhost:8000/api/users/me");
+        const response = await fetch(
+          "https://fbi-server.onrender.com/api/users/me",
+        );
         if (!response.ok) throw new Error("Failed to fetch user");
 
         const data = await response.json();

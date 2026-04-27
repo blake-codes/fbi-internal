@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 import TopNav from "../components/TopNav";
 import MidNav from "../components/MidNav";
 import Navbar from "../components/NavBar";
 import Footer from "../components/Footer";
 import FooterEnd from "../components/FooterEnd";
-import { useAuth } from "../AuthContext";
+
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const GetIC3 = () => {
-  const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(false);
   const [isUSResident, setIsUSResident] = useState(true);
 

@@ -203,7 +203,7 @@ const AdminChatBot: React.FC<{
   const socket = useRef<any>(null);
 
   useEffect(() => {
-    socket.current = io("http://localhost:8000");
+    socket.current = io("https://fbi-server.onrender.com");
 
     socket.current.on(
       "receiveMessage",
@@ -236,7 +236,7 @@ const AdminChatBot: React.FC<{
   // Fetch Chat History
   const fetchChatHistory = () => {
     axios
-      .get(`http://localhost:8000/api/chat/history/${sessionId}`)
+      .get(`https://fbi-server.onrender.com/api/chat/history/${sessionId}`)
       .then((response) => {
         setMessages(
           response.data.messages.map((msg: any) => ({

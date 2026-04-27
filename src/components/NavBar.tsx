@@ -217,7 +217,7 @@ const Navbar = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8000/api/auth/healthcheck")
+      .get("https://fbi-server.onrender.com/api/auth/healthcheck")
       .then((res) => console.log("Healthcheck successful", res.data))
       .catch((err) => console.error("Healthcheck failed", err));
   }, []);

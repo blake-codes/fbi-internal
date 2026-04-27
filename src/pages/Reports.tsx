@@ -35,7 +35,9 @@ const Reports: React.FC = () => {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/users/reports");
+        const res = await fetch(
+          "https://fbi-server.onrender.com/api/users/reports",
+        );
         if (!res.ok) throw new Error("Failed to fetch reports");
         const data: Report[] = await res.json();
         setReports(data);
@@ -53,9 +55,12 @@ const Reports: React.FC = () => {
     if (!window.confirm("Are you sure you want to delete this report?")) return;
 
     try {
-      const res = await fetch(`http://localhost:8000/api/users/report/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `https://fbi-server.onrender.com/api/users/report/${id}`,
+        {
+          method: "DELETE",
+        },
+      );
       if (!res.ok) throw new Error("Failed to delete report");
 
       setReports((prev) => prev.filter((r) => r._id !== id));

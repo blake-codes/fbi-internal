@@ -330,7 +330,7 @@ const Home = () => {
     const checkHealth = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:8000/api/auth/healthcheck",
+          "https://fbi-server.onrender.com/api/auth/healthcheck",
         );
         console.log("Healthcheck successful:", response.data);
       } catch (error) {
